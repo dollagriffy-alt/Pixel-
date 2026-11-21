@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Hero Calc</title>
+<meta name="description" content="An animated superhero calculator: every key summons one of 108 heroes and villains with their own effects and lore. Unofficial fan tribute.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bangers&family=Barlow+Condensed:wght@500;600;700&family=Barlow:wght@400;500;600&family=Chakra+Petch:wght@500;700&display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="bg" aria-hidden="true"><div class="bg-rays"></div><div class="bg-dots"></div><div class="bg-vig"></div></div>
+
+<div id="shell">
+<header class="top">
+  <div class="brand">
+    <div class="logo">HERO<span>CALC</span></div>
+    <div class="tag">Multiverse Edition · unofficial fan tribute</div>
+  </div>
+  <div class="gauntlet" aria-label="Infinity Stones">
+    <div class="stones" id="stones"></div>
+    <button class="snap" id="snapBtn" disabled title="Collect all six stones by using + − × ÷ √ x²">SNAP</button>
+  </div>
+  <nav class="tools">
+    <button class="tool" id="codexBtn" title="Character codex (C)"><span>CODEX</span> <b id="found">0</b><i>/<span id="total">0</span></i></button>
+    <button class="tool icon" id="randomBtn" title="Summon a random character (R)" aria-label="Summon random character">🎲</button>
+    <button class="tool icon" id="soundBtn" title="Sound (M)" aria-label="Toggle sound">🔊</button>
+  </nav>
+</header>
+
+<main class="app">
+  <section class="stage" id="stage" aria-live="polite">
+    <div class="card">
+      <div class="portrait-wrap">
+        <div class="portrait" id="portrait"></div>
+        <div class="side-badge" id="cSide">READY</div>
+      </div>
+      <div class="ident">
+        <div class="team" id="cTeam">Press any key</div>
+        <h2 id="cName">Assemble your equation</h2>
+        <div class="alias" id="cAlias">Every button summons a hero or villain</div>
+        <div class="meta" id="cMeta"></div>
+        <p class="powers" id="cPowers"></p>
+        <div class="stats" id="cStats"></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="calc" id="calc" aria-label="Calculator">
+    <div class="screen">
+      <div class="squad" id="squad" aria-label="Summoned this equation"></div>
+      <div class="expr" id="expr">&nbsp;</div>
+      <div class="val" id="val" aria-live="polite">0</div>
+    </div>
+    <div class="tug" title="Hero vs. villain momentum">
+      <span>HEROES</span><div class="tugbar"><i id="tugFill"></i><b id="tugMark"></b></div><span>VILLAINS</span>
+    </div>
+    <div class="keys" id="keys"></div>
+    <p class="hint">Keyboard works too · R random · C codex · M sound</p>
+  </section>
+
+  <section class="lore" id="lorePanel">
+    <div class="lore-head"><h3>Lore File</h3><button class="link" id="skipType">skip ▸</button></div>
+    <p class="lore-text" id="cLore">Each key opens a different corner of the multiverse. Digits summon a faction, operators call in reinforcements or ambushes, and <b>=</b> settles it in a showdown — positive results go to the heroes, negative ones to the villains. Use all six operators to collect the Infinity Stones, then SNAP.</p>
+    <div class="fact"><b>Did you know?</b> <span id="cFact">Some numbers unlock hidden lore. Try 1962, 616, or 14000605.</span></div>
+    <div class="bubble" id="cCry">Let’s do some math.</div>
+    <div class="factions" id="factions"></div>
+    <div class="lore-head"><h3>Battle Log</h3></div>
+    <ol class="log" id="log"></ol>
+  </section>
+</main>
+<footer class="foot">Unofficial, non-commercial fan tribute. Characters belong to their owners; portraits are original procedural drawings and lore is summarized in fresh words.</footer>
+</div>
+
+<div class="showdown" id="showdown" hidden>
+  <div class="sd-half sd-left" id="sdLeft"><div class="sd-por" id="sdHero"></div><div class="sd-name" id="sdHeroName"></div></div>
+  <div class="sd-half sd-right" id="sdRight"><div class="sd-por" id="sdVillain"></div><div class="sd-name" id="sdVillainName"></div></div>
+  <div class="sd-vs">VS</div>
+  <div class="sd-result">
+    <div class="sd-num" id="sdNum"></div>
+    <div class="sd-out" id="sdOut"></div>
+    <div class="sd-text" id="sdText"></div>
+    <div class="sd-tap">tap to continue</div>
+  </div>
+</div>
+
+<dialog class="codex" id="codex">
+  <div class="cx-head">
+    <h2>Codex <small><b id="cxFound">0</b> / <span id="cxTotal">0</span> discovered</small></h2>
+    <button class="tool icon" id="cxClose" aria-label="Close codex">✕</button>
+  </div>
+  <div class="cx-bar">
+    <input type="search" id="cxSearch" placeholder="Search name, power, team…" aria-label="Search characters">
+    <div class="chips" id="cxSide"></div>
+    <div class="chips" id="cxTeam"></div>
+    <label class="reveal"><input type="checkbox" id="cxReveal"> Reveal all</label>
+  </div>
+  <div class="cx-grid" id="cxGrid"></div>
+</dialog>
+
+<div class="toast" id="toast" role="status"></div>
+<canvas id="fx" aria-hidden="true"></canvas>
+
+<script src="characters.js"></script>
+<script src="portraits.js"></script>
+<script src="fx.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
